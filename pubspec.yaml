@@ -1,0 +1,36 @@
+name: physics_squad
+description: A new Flutter project.
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.1.0 <3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  splashscreen: ^1.2.0
+  fluttertoast: ^3.1.3
+  http:
+  cupertino_icons: ^0.1.2
+  font_awesome_flutter: ^8.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/logo.png
+    - assets/boy.png
+    - assets/girl.png
+    - assets/sheet.png
+  fonts:
+    - family: Sriracha
+      fonts:
+        - asset: assets/Sriracha.ttf
+    - family: Cairo
+      fonts:
+        - asset: assets/Cairo.ttf
