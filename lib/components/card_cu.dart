@@ -29,7 +29,7 @@ class CardCU extends StatelessWidget {
               title: Text(
                 mainTitle,
                 style:
-                    TextStyle(fontSize: MediaQuery.of(context).size.width / 15),
+                    TextStyle(fontSize: MediaQuery.of(context).size.width / 20),
               ),
               subtitle: subTitle,
               trailing: trailing,
