@@ -1,27 +1,16 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart';
 
 import 'package:physics_squad/components/card_cu.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/services/network.dart';
 
 class Students extends StatelessWidget {
-  //final Networking _networking = Networking();
-  Future<List> getData() async {
-    print(1);
-    var response =
-        await get('https://api-department-app.herokuapp.com/students');
-    print(response.statusCode);
-    var data = json.decode(response.body);
-    return data;
-  }
+  final Networking _networking = Networking();
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white70,
+      backgroundColor: Colors.white.withOpacity(0.90),
       appBar: AppBar(
         title: Text(
           'الطلاب',
@@ -29,7 +18,8 @@ class Students extends StatelessWidget {
         ),
       ),
       body: FutureBuilder(
-        future: getData(),
+        future: _networking
+            .getData('https://api-department-app.herokuapp.com/students'),
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData) {
@@ -54,7 +44,6 @@ class Students extends StatelessWidget {
                 },
               );
             } else {
-              getData();
               return Center(
                 child: Icon(
                   Icons.signal_wifi_off,

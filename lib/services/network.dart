@@ -3,9 +3,10 @@ import 'dart:convert';
 
 class Networking {
   Future getData(String url) async {
+    // print(1);
     var response = await get(url);
-    print(response.statusCode);
-    print(response.body.runtimeType);
-    return ['sda', 'dassd'];
+    // print(response.statusCode);
+    var data = json.decode(response.body);
+    return data;
   }
 }

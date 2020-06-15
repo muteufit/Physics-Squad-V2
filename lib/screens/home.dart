@@ -1,21 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:physics_squad/constans.dart';
-import 'package:physics_squad/screens/day_table.dart';
 import 'package:physics_squad/screens/sheets.dart';
 import 'package:physics_squad/screens/students.dart';
+import 'package:physics_squad/screens/timetable.dart';
 
-class Home extends StatefulWidget {
-  @override
-  _HomeState createState() => _HomeState();
-}
-
-class _HomeState extends State<Home> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
+class Home extends StatelessWidget {
   Widget card(
       {IconData iconData,
       Color color,
@@ -95,7 +85,9 @@ class _HomeState extends State<Home> {
                     color: colorList[1],
                     text: days[0],
                     context: context,
-                    screen: DayTable(0),
+                    screen: TimeTable(
+                      day: 'Sunday',
+                    ),
                   ),
                 ),
                 Expanded(
@@ -105,7 +97,9 @@ class _HomeState extends State<Home> {
                     color: colorList[1],
                     text: days[1],
                     context: context,
-                    screen: DayTable(1),
+                    screen: TimeTable(
+                      day: 'Monday',
+                    ),
                   ),
                 ),
               ],
@@ -118,7 +112,9 @@ class _HomeState extends State<Home> {
               color: colorList[1],
               text: days[2],
               context: context,
-              screen: DayTable(2),
+              screen: TimeTable(
+                day: 'Tuesday',
+              ),
             ),
           ),
           Expanded(
@@ -131,7 +127,9 @@ class _HomeState extends State<Home> {
                     color: colorList[1],
                     text: days[3],
                     context: context,
-                    screen: DayTable(3),
+                    screen: TimeTable(
+                      day: 'Wednesday',
+                    ),
                   ),
                 ),
                 Expanded(
@@ -141,7 +139,9 @@ class _HomeState extends State<Home> {
                     color: colorList[1],
                     text: days[4],
                     context: context,
-                    screen: DayTable(4),
+                    screen: TimeTable(
+                      day: 'Thursday',
+                    ),
                   ),
                 ),
               ],

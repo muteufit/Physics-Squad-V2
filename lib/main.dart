@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
     return MaterialApp(
       theme: ThemeData(
         appBarTheme: AppBarTheme(
-          color: colorList[0],
+          color: Color(0xff3498db),
           elevation: 0,
         ),
       ),

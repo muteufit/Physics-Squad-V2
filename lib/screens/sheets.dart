@@ -1,23 +1,15 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
-import 'package:http/http.dart';
+
 import 'package:physics_squad/components/card_cu.dart';
 import 'package:physics_squad/constans.dart';
+import 'package:physics_squad/services/network.dart';
 
 class Sheets extends StatelessWidget {
-  Future<List> getData() async {
-    print(1);
-    var response = await get('https://api-department-app.herokuapp.com/sheets');
-    print(response.statusCode);
-    var data = json.decode(response.body);
-    return data;
-  }
-
+  final Networking _networking = Networking();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white70,
+      backgroundColor: Colors.white.withOpacity(0.90),
       appBar: AppBar(
         title: Text(
           'المهام',
@@ -25,28 +17,29 @@ class Sheets extends StatelessWidget {
         ),
       ),
       body: FutureBuilder(
-        future: getData(),
+        future: _networking
+            .getData('https://api-department-app.herokuapp.com/sheets'),
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData) {
               var data = snapshot.data;
+              var reversedData = List.from(data.reversed);
               return ListView.builder(
-                itemCount: data.length,
+                itemCount: reversedData.length,
                 itemBuilder: (cxt, i) {
                   return CardCU(
-                    note: data[i]['date'],
-                    subTitle: Text(data[i]['todo']),
+                    note: reversedData[i]['date'],
+                    subTitle: Text(reversedData[i]['todo']),
                     leading: CircleAvatar(
                       backgroundColor: Colors.white,
                       child: Image.asset('assets/sheet.png'),
                       radius: MediaQuery.of(cxt).size.width / 16.6,
                     ),
-                    mainTitle: data[i]['dname'],
+                    mainTitle: reversedData[i]['dname'],
                   );
                 },
               );
             } else {
-              getData();
               return Center(
                 child: Icon(
                   Icons.signal_wifi_off,
