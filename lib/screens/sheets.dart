@@ -30,6 +30,7 @@ class Sheets extends StatelessWidget {
                   return CardCU(
                     note: reversedData[i]['date'],
                     subTitle: Text(reversedData[i]['todo']),
+                    trailing: Text(reversedData[i]['id']),
                     leading: CircleAvatar(
                       backgroundColor: Colors.white,
                       child: Image.asset('assets/sheet.png'),

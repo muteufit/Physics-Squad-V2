@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/screens/sheets.dart';
 import 'package:physics_squad/screens/students.dart';
@@ -41,8 +42,9 @@ class Home extends StatelessWidget {
       onTap: () {
         Navigator.push(
           context,
-          MaterialPageRoute(
-            builder: (context) => screen, // the next page
+          PageTransition(
+            type: PageTransitionType.rightToLeft,
+            child: screen,
           ),
         );
       },

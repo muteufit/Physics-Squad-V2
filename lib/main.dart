@@ -1,10 +1,23 @@
+import 'package:data_connection_checker/data_connection_checker.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/screens/home.dart';
 import 'package:flutter/material.dart';
+import 'package:physics_squad/services/network.dart';
+import 'package:physics_squad/services/save_local.dart';
 import 'package:splashscreen/splashscreen.dart';
 
-void main() {
+void main() async {
   runApp(MyApp());
+  storeDataLocal();
+}
+
+storeDataLocal() async {
+  if (await DataConnectionChecker().hasConnection) {
+    Networking _networking = Networking();
+    var content =
+        await _networking.getData('https://api.npoint.io/4bd3ce83666a75a9764e');
+    setDatatoJson(content);
+  }
 }
 
 class MyApp extends StatelessWidget {
@@ -19,7 +32,7 @@ class MyApp extends StatelessWidget {
       ),
       debugShowCheckedModeBanner: false,
       home: SplashScreen(
-        seconds: 1,
+        seconds: 2,
         navigateAfterSeconds: Home(),
         title: Text(
           'Physics Squad',
