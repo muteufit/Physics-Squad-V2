@@ -5,7 +5,6 @@ import 'package:path_provider/path_provider.dart';
 
 void setDatatoJson(Map<String, dynamic> content) async {
   Directory appDocDir = await getApplicationDocumentsDirectory();
-  print(appDocDir.path);
   File file = File(appDocDir.path + "/" + 'timetable.json');
   if (file.existsSync()) {
     file.writeAsStringSync(json.encode(content));

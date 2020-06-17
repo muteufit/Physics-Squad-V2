@@ -16,7 +16,7 @@ class TimeTable extends StatelessWidget {
   Widget build(BuildContext context) {
     getDataFromJson();
     return Scaffold(
-      backgroundColor: Colors.white.withOpacity(0.90),
+      backgroundColor: Colors.white.withOpacity(0.97),
       appBar: AppBar(
         title: Text(
           'المواعيد',
@@ -27,7 +27,7 @@ class TimeTable extends StatelessWidget {
         future: getDataFromJson(),
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
-            if (snapshot.hasData) {
+            if (snapshot.hasData && snapshot.data != 404) {
               var data = snapshot.data[day];
               return ListView.builder(
                 itemCount: data['times'].length,
@@ -42,7 +42,7 @@ class TimeTable extends StatelessWidget {
                       data[time][1] + '/' + data[time][2],
                       style: TextStyle(color: Colors.white),
                     ),
-                    mainTitle: data[time][0],
+                    mainTitle: 'Dr: ' + data[time][0],
                   );
                 },
               );

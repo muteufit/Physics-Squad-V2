@@ -16,7 +16,7 @@ class Home extends StatelessWidget {
     return GestureDetector(
       child: Container(
         margin: EdgeInsets.all(10),
-        padding: EdgeInsets.all(8),
+        padding: EdgeInsets.all(5),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -24,7 +24,7 @@ class Home extends StatelessWidget {
             FaIcon(
               iconData,
               color: Colors.white,
-              size: 30.0,
+              size: MediaQuery.of(context).size.width / 13,
             ),
             Text(
               text,
@@ -54,10 +54,11 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: Text(
-          'Physics Squad',
+          'Physics Department',
           style: textStyleEnglish.copyWith(color: Colors.black),
         ),
         centerTitle: true,
@@ -71,7 +72,7 @@ class Home extends StatelessWidget {
             child: card(
               iconData: FontAwesomeIcons.pencilRuler,
               color: colorList[0],
-              text: 'المهام',
+              text: 'Sheets',
               context: context,
               screen: Sheets(),
             ),
@@ -168,7 +169,7 @@ class Home extends StatelessWidget {
               style: TextStyle(
                 color: Colors.black54,
                 fontFamily: 'Sriracha',
-                fontSize: 12.0,
+                fontSize: 15.0,
                 fontStyle: FontStyle.italic,
                 letterSpacing: 1.0,
               ),

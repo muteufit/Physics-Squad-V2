@@ -9,10 +9,10 @@ class Sheets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white.withOpacity(0.90),
+      backgroundColor: Colors.white.withOpacity(0.95),
       appBar: AppBar(
         title: Text(
-          'المهام',
+          'Sheets',
           style: textStyleArabic,
         ),
       ),
@@ -30,13 +30,13 @@ class Sheets extends StatelessWidget {
                   return CardCU(
                     note: reversedData[i]['date'],
                     subTitle: Text(reversedData[i]['todo']),
-                    trailing: Text(reversedData[i]['id']),
+                    trailing: Text(reversedData[i]['id'].toString()),
                     leading: CircleAvatar(
                       backgroundColor: Colors.white,
                       child: Image.asset('assets/sheet.png'),
                       radius: MediaQuery.of(cxt).size.width / 16.6,
                     ),
-                    mainTitle: reversedData[i]['dname'],
+                    mainTitle: 'Dr: ' + reversedData[i]['dname'],
                   );
                 },
               );
