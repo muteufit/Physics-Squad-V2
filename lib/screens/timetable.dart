@@ -53,29 +53,47 @@ class _TimeTableState extends State<TimeTable> {
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData && snapshot.data != 404) {
-              var data = snapshot.data[widget.day];
-              return ListView.builder(
-                itemCount: data['times'].length,
-                itemBuilder: (ctx, i) {
-                  colorIndex > 1 ? colorIndex = 0 : colorIndex++;
-                  var time = data['times'][i];
-                  return CardCU(
-                    timetable: true,
-                    color: colorList[colorIndex],
-                    note: time,
-                    subTitle: Text(
-                      data[time][1] + '/' + data[time][2],
-                      style: TextStyle(color: Colors.white),
-                    ),
-                    mainTitle: 'Dr: ' + data[time][0],
-                  );
-                },
-              );
+              if (snapshot.data[widget.day]['times'].length != 0) {
+                var data = snapshot.data[widget.day];
+                return ListView.builder(
+                  itemCount: data['times'].length,
+                  itemBuilder: (ctx, i) {
+                    colorIndex > 1 ? colorIndex = 0 : colorIndex++;
+                    var time = data['times'][i];
+                    return CardCU(
+                      timetable: true,
+                      color: colorList[colorIndex],
+                      note: time,
+                      subTitle: Text(
+                        data[time][1] + '/' + data[time][2],
+                        style: TextStyle(color: Colors.white),
+                      ),
+                      mainTitle: 'Dr: ' + data[time][0],
+                    );
+                  },
+                );
+              } else {
+                return Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        'assets/balloon.png',
+                        width: MediaQuery.of(ctx).size.width / 2,
+                      ),
+                      Text(
+                        'Empty Day',
+                        style: textStyleEnglish.copyWith(color: Colors.black),
+                      ),
+                    ],
+                  ),
+                );
+              }
             } else {
               return Center(
-                child: Icon(
-                  Icons.signal_wifi_off,
-                  size: MediaQuery.of(ctx).size.width / 16,
+                child: Image.asset(
+                  'assets/no-wifi.png',
+                  width: MediaQuery.of(ctx).size.width / 5,
                 ),
               );
             }

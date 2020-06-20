@@ -47,29 +47,47 @@ class _SheetsState extends State<Sheets> {
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData && snapshot.data != 404) {
-              var data = snapshot.data;
-              var reversedData = List.from(data.reversed);
-              return ListView.builder(
-                itemCount: reversedData.length,
-                itemBuilder: (cxt, i) {
-                  return CardCU(
-                    note: reversedData[i]['date'],
-                    subTitle: Text(reversedData[i]['todo']),
-                    trailing: Text(reversedData[i]['id'].toString()),
-                    leading: CircleAvatar(
-                      backgroundColor: Colors.white,
-                      child: Image.asset('assets/sheet.png'),
-                      radius: MediaQuery.of(cxt).size.width / 16.6,
-                    ),
-                    mainTitle: 'Dr: ' + reversedData[i]['dname'],
-                  );
-                },
-              );
+              if (snapshot.data == 'their\'s no sheets') {
+                return Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Image.asset(
+                        'assets/balloon.png',
+                        width: MediaQuery.of(ctx).size.width / 2,
+                      ),
+                      Text(
+                        'Zero Sheets',
+                        style: textStyleEnglish.copyWith(color: Colors.black),
+                      ),
+                    ],
+                  ),
+                );
+              } else {
+                var data = snapshot.data;
+                var reversedData = List.from(data.reversed);
+                return ListView.builder(
+                  itemCount: reversedData.length,
+                  itemBuilder: (cxt, i) {
+                    return CardCU(
+                      note: reversedData[i]['date'],
+                      subTitle: Text(reversedData[i]['todo']),
+                      trailing: Text(reversedData[i]['id'].toString()),
+                      leading: CircleAvatar(
+                        backgroundColor: Colors.white,
+                        child: Image.asset('assets/sheet.png'),
+                        radius: MediaQuery.of(cxt).size.width / 16.6,
+                      ),
+                      mainTitle: 'Dr: ' + reversedData[i]['dname'],
+                    );
+                  },
+                );
+              }
             } else {
               return Center(
-                child: Icon(
-                  Icons.signal_wifi_off,
-                  size: MediaQuery.of(ctx).size.width / 16,
+                child: Image.asset(
+                  'assets/no-wifi.png',
+                  width: MediaQuery.of(ctx).size.width / 5,
                 ),
               );
             }

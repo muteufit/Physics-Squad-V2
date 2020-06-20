@@ -29,6 +29,8 @@ flutter:
     - assets/boy.png
     - assets/girl.png
     - assets/sheet.png
+    - assets/no-wifi.png
+    - assets/balloon.png
   fonts:
     - family: Sriracha
       fonts:

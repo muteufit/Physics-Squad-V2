@@ -69,9 +69,9 @@ class _StudentsState extends State<Students> {
               );
             } else {
               return Center(
-                child: Icon(
-                  Icons.signal_wifi_off,
-                  size: MediaQuery.of(ctx).size.width / 16,
+                child: Image.asset(
+                  'assets/no-wifi.png',
+                  width: MediaQuery.of(ctx).size.width / 5,
                 ),
               );
             }
