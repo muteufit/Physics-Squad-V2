@@ -1,58 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:page_transition/page_transition.dart';
+import 'package:physics_squad/components/card_home_cu.dart';
+import 'package:physics_squad/components/update_dialogue.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/screens/sheets.dart';
 import 'package:physics_squad/screens/students.dart';
 import 'package:physics_squad/screens/timetable.dart';
+import 'package:physics_squad/services/check_update.dart';
 
 class Home extends StatelessWidget {
-  Widget card(
-      {IconData iconData,
-      Color color,
-      String text,
-      Widget screen,
-      BuildContext context}) {
-    return GestureDetector(
-      child: Container(
-        margin: EdgeInsets.all(10),
-        padding: EdgeInsets.all(5),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            FaIcon(
-              iconData,
-              color: Colors.white,
-              size: MediaQuery.of(context).size.width / 13,
-            ),
-            Text(
-              text,
-              style: textStyleArabic,
-            ),
-          ],
-        ),
-        decoration: BoxDecoration(boxShadow: [
-          BoxShadow(
-            color: Colors.black38,
-            blurRadius: 5.0,
-          ),
-        ], color: color, borderRadius: BorderRadius.circular(10)),
-      ),
-      onTap: () {
-        Navigator.push(
-          context,
-          PageTransition(
-            type: PageTransitionType.rightToLeft,
-            child: screen,
-          ),
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
+    checkUpdate(context);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(

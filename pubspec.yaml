@@ -8,12 +8,13 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  splashscreen: ^1.2.0
   http: ^0.12.1
+  url_launcher: ^5.4.11
   path_provider: ^1.6.10
   data_connection_checker: ^0.3.4
   font_awesome_flutter: ^8.7.0
   page_transition: ^1.1.5
+  splashscreen: ^1.2.0
 
 dev_dependencies:
   flutter_test:
