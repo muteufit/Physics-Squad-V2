@@ -21,8 +21,22 @@ class _TimeTableState extends State<TimeTable> {
   final Networking _networking = Networking();
   bool hasConn = false;
   checkConn() async {
-    bool hasConnection = await DataConnectionChecker().hasConnection;
-    setState(() => hasConn = hasConnection);
+    var listener = DataConnectionChecker().onStatusChange.listen((status) {
+      switch (status) {
+        case DataConnectionStatus.connected:
+          //print('Data connection is available.');
+          setState(() => hasConn = true);
+          break;
+
+        case DataConnectionStatus.disconnected:
+          //print('You are disconnected from the internet.');
+          break;
+      }
+    });
+
+    // close listener after 30 seconds, so the program doesn't run forever
+    await Future.delayed(Duration(seconds: 30));
+    await listener.cancel();
   }
 
   getAndStoreData() async {
