@@ -9,9 +9,10 @@ checkUpdate(BuildContext context) async {
     final Networking _networking = Networking();
     var versionData =
         await _networking.getData('https://api.npoint.io/96d15f3ae86d246cd4ba');
+
     double versionFromApi = double.parse(versionData['version']);
     version < versionFromApi
         ? showUpdateDialog(context, versionData['link'])
-        : print('false');
+        : print('no need for update');
   }
 }

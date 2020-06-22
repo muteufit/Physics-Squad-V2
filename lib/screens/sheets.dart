@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:data_connection_checker/data_connection_checker.dart';
 import 'package:flutter/material.dart';
 
@@ -38,6 +36,10 @@ class _SheetsState extends State<Sheets> {
   getAndStoreData() async {
     var contentStudent = await _networking
         .getData('https://api-department-app.herokuapp.com/sheets');
+    if (contentStudent == 'error') {
+      var data = await getDataFromJson('sheet.json');
+      return data;
+    }
     setDatatoJson(contentStudent, 'sheet.json');
     return contentStudent;
   }
@@ -62,7 +64,8 @@ class _SheetsState extends State<Sheets> {
         future: hasConn ? getAndStoreData() : getDataFromJson('sheet.json'),
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
-            if (snapshot.hasData && snapshot.data != 404) {
+            if ((snapshot.hasData && snapshot.data != 404) &&
+                snapshot.data != 'error') {
               if (snapshot.data == 'their\'s no sheets') {
                 return Center(
                   child: Column(

@@ -3,7 +3,7 @@ import 'package:physics_squad/screens/home.dart';
 import 'package:flutter/material.dart';
 import 'package:splashscreen/splashscreen.dart';
 
-void main() async {
+void main() {
   runApp(MyApp());
 }
 
