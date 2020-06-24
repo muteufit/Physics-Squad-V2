@@ -76,7 +76,7 @@ class _SheetsState extends State<Sheets> {
                         width: MediaQuery.of(ctx).size.width / 2,
                       ),
                       Text(
-                        'Zero Sheets',
+                        'No Sheets',
                         style: textStyleEnglish.copyWith(color: Colors.black),
                       ),
                     ],

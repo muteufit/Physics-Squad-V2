@@ -8,7 +8,7 @@ class Networking {
       return response.body;
     }
     var data;
-    response.statusCode > 499
+    response.statusCode > 399
         ? data = 'error'
         : data = json.decode(response.body);
     return data;
