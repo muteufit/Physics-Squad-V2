@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 import 'package:physics_squad/components/card_cu.dart';
 import 'package:physics_squad/constans.dart';
-import 'package:physics_squad/services/network.dart';
 import 'package:physics_squad/services/save_local.dart';
 
 class Sheets extends StatefulWidget {
@@ -12,7 +11,6 @@ class Sheets extends StatefulWidget {
 }
 
 class _SheetsState extends State<Sheets> {
-  final Networking _networking = Networking();
   bool hasConn = false;
   checkConn() async {
     var listener = DataConnectionChecker().onStatusChange.listen((status) {
@@ -33,17 +31,6 @@ class _SheetsState extends State<Sheets> {
     await listener.cancel();
   }
 
-  getAndStoreData() async {
-    var contentStudent = await _networking
-        .getData('https://api-department-app.herokuapp.com/sheets');
-    if (contentStudent == 'error') {
-      var data = await getDataFromJson('sheet.json');
-      return data;
-    }
-    setDatatoJson(contentStudent, 'sheet.json');
-    return contentStudent;
-  }
-
   @override
   void initState() {
     super.initState();
@@ -61,7 +48,12 @@ class _SheetsState extends State<Sheets> {
         ),
       ),
       body: FutureBuilder(
-        future: hasConn ? getAndStoreData() : getDataFromJson('sheet.json'),
+        future: hasConn
+            ? getAndStoreData(
+                'https://api-department-app.herokuapp.com/sheets',
+                'sheet.json',
+              )
+            : getDataFromJson('sheet.json'),
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if ((snapshot.hasData && snapshot.data != 404) &&

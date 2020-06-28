@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:physics_squad/components/update_dialogue.dart';
 import 'package:physics_squad/services/network.dart';
 
-checkUpdate(BuildContext context) async {
+checkUpdate(/*BuildContext context*/) async {
   if (await DataConnectionChecker().hasConnection) {
     double version = 1.0;
     final Networking _networking = Networking();
@@ -12,7 +12,8 @@ checkUpdate(BuildContext context) async {
 
     double versionFromApi = double.parse(versionData['version']);
     version < versionFromApi
-        ? showUpdateDialog(context, versionData['link'])
+        ? print(
+            'need to update') //showUpdateDialog(context, versionData['link'])
         : print('no need for update');
   }
 }

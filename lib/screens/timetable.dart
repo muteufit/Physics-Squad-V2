@@ -39,13 +39,6 @@ class _TimeTableState extends State<TimeTable> {
     await listener.cancel();
   }
 
-  getAndStoreData() async {
-    var contentStudent =
-        await _networking.getData('https://api.npoint.io/4bd3ce83666a75a9764e');
-    setDatatoJson(contentStudent, 'timetable.json');
-    return contentStudent;
-  }
-
   @override
   void initState() {
     checkConn();
@@ -63,7 +56,12 @@ class _TimeTableState extends State<TimeTable> {
         ),
       ),
       body: FutureBuilder(
-        future: hasConn ? getAndStoreData() : getDataFromJson('timetable.json'),
+        future: hasConn
+            ? getAndStoreData(
+                'https://api.npoint.io/4bd3ce83666a75a9764e',
+                'timetable.json',
+              )
+            : getDataFromJson('timetable.json'),
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData && snapshot.data != 404) {
