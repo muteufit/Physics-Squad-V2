@@ -1,49 +1,15 @@
-import 'package:data_connection_checker/data_connection_checker.dart';
 import 'package:flutter/material.dart';
-
+import 'package:provider/provider.dart';
 import 'package:physics_squad/components/card_cu.dart';
 import 'package:physics_squad/constans.dart';
-import 'package:physics_squad/services/network.dart';
+import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/save_local.dart';
 
-class TimeTable extends StatefulWidget {
+class TimeTable extends StatelessWidget {
   final String day;
 
   TimeTable({this.day});
-
-  @override
-  _TimeTableState createState() => _TimeTableState();
-}
-
-class _TimeTableState extends State<TimeTable> {
   int colorIndex = 0;
-
-  final Networking _networking = Networking();
-  bool hasConn = false;
-  checkConn() async {
-    var listener = DataConnectionChecker().onStatusChange.listen((status) {
-      switch (status) {
-        case DataConnectionStatus.connected:
-          //print('Data connection is available.');
-          setState(() => hasConn = true);
-          break;
-
-        case DataConnectionStatus.disconnected:
-          //print('You are disconnected from the internet.');
-          break;
-      }
-    });
-
-    // close listener after 30 seconds, so the program doesn't run forever
-    await Future.delayed(Duration(seconds: 30));
-    await listener.cancel();
-  }
-
-  @override
-  void initState() {
-    checkConn();
-    super.initState();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +22,7 @@ class _TimeTableState extends State<TimeTable> {
         ),
       ),
       body: FutureBuilder(
-        future: hasConn
+        future: context.watch<InternetConnectionChecker>().hasConn
             ? getAndStoreData(
                 'https://api.npoint.io/4bd3ce83666a75a9764e',
                 'timetable.json',
@@ -65,8 +31,8 @@ class _TimeTableState extends State<TimeTable> {
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData && snapshot.data != 404) {
-              if (snapshot.data[widget.day]['times'].length != 0) {
-                var data = snapshot.data[widget.day];
+              if (snapshot.data[day]['times'].length != 0) {
+                var data = snapshot.data[day];
                 return ListView.builder(
                   itemCount: data['times'].length,
                   itemBuilder: (ctx, i) {

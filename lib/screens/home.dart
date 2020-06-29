@@ -5,7 +5,9 @@ import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/screens/sheets.dart';
 import 'package:physics_squad/screens/students.dart';
 import 'package:physics_squad/screens/timetable.dart';
+import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/check_update.dart';
+import 'package:provider/provider.dart';
 
 class Home extends StatefulWidget {
   @override
@@ -13,16 +15,18 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  bool kill = false;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    checkUpdate();
   }
 
   @override
   Widget build(BuildContext context) {
-    //checkUpdate(/*context*/);
+    if (kill) {
+      context.read<InternetConnectionChecker>().destroyStream();
+    }
+    checkUpdate(context);
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -148,5 +152,13 @@ class _HomeState extends State<Home> {
         ],
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    setState(() {
+      kill = true;
+    });
+    super.dispose();
   }
 }

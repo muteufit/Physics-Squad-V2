@@ -1,42 +1,12 @@
-import 'package:data_connection_checker/data_connection_checker.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
 import 'package:physics_squad/components/card_cu.dart';
 import 'package:physics_squad/constans.dart';
+import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/save_local.dart';
 
-class Sheets extends StatefulWidget {
-  @override
-  _SheetsState createState() => _SheetsState();
-}
-
-class _SheetsState extends State<Sheets> {
-  bool hasConn = false;
-  checkConn() async {
-    var listener = DataConnectionChecker().onStatusChange.listen((status) {
-      switch (status) {
-        case DataConnectionStatus.connected:
-          //print('Data connection is available.');
-          setState(() => hasConn = true);
-          break;
-
-        case DataConnectionStatus.disconnected:
-          //print('You are disconnected from the internet.');
-          break;
-      }
-    });
-
-    // close listener after 30 seconds, so the program doesn't run forever
-    await Future.delayed(Duration(seconds: 30));
-    await listener.cancel();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    checkConn();
-  }
-
+class Sheets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -48,7 +18,7 @@ class _SheetsState extends State<Sheets> {
         ),
       ),
       body: FutureBuilder(
-        future: hasConn
+        future: context.watch<InternetConnectionChecker>().hasConn
             ? getAndStoreData(
                 'https://api-department-app.herokuapp.com/sheets',
                 'sheet.json',

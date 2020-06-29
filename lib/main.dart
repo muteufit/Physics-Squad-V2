@@ -1,10 +1,21 @@
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/screens/home.dart';
 import 'package:flutter/material.dart';
+import 'package:physics_squad/services/check_connection.dart';
+import 'package:provider/provider.dart';
 import 'package:splashscreen/splashscreen.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => InternetConnectionChecker(),
+        )
+      ],
+      child: MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
