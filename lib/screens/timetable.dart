@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:physics_squad/components/card_cu.dart';
+import 'package:physics_squad/components/time_card.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/save_local.dart';
@@ -14,7 +14,7 @@ class TimeTable extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white.withOpacity(0.97),
+      //backgroundColor: Colors.white.withOpacity(0.97),
       appBar: AppBar(
         title: Text(
           'المواعيد',
@@ -38,8 +38,7 @@ class TimeTable extends StatelessWidget {
                   itemBuilder: (ctx, i) {
                     colorIndex > 1 ? colorIndex = 0 : colorIndex++;
                     var time = data['times'][i];
-                    return CardCU(
-                      timetable: true,
+                    return TimeTableCard(
                       color: colorList[colorIndex],
                       note: time,
                       subTitle: Text(
@@ -61,7 +60,7 @@ class TimeTable extends StatelessWidget {
                       ),
                       Text(
                         'Empty Day',
-                        style: textStyleEnglish.copyWith(color: Colors.black),
+                        style: textStyleEnglish,
                       ),
                     ],
                   ),

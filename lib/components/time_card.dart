@@ -1,16 +1,14 @@
 import 'package:flutter/material.dart';
 
-class CardCU extends StatelessWidget {
+class TimeTableCard extends StatelessWidget {
   final String mainTitle;
   final Widget subTitle;
   final Widget leading;
   final String note;
   final Widget trailing;
   final Color color;
-  final bool timetable;
 
-  const CardCU({
-    this.timetable = false,
+  const TimeTableCard({
     this.color,
     this.mainTitle,
     this.subTitle,
@@ -30,7 +28,7 @@ class CardCU extends StatelessWidget {
               note ?? '',
               style: TextStyle(
                 fontSize: 20,
-                color: timetable ? Colors.white : Colors.black38,
+                color: Colors.white,
               ),
             ),
             ListTile(
@@ -39,7 +37,7 @@ class CardCU extends StatelessWidget {
                 mainTitle,
                 style: TextStyle(
                   fontSize: MediaQuery.of(context).size.width / 20,
-                  color: timetable ? Colors.white : Colors.black38,
+                  color: Colors.white,
                 ),
               ),
               subtitle: subTitle,
@@ -48,7 +46,7 @@ class CardCU extends StatelessWidget {
           ],
         ),
       ),
-      color: color ?? Colors.white,
+      color: color,
       margin: EdgeInsets.all(10),
       elevation: 3,
       shape: RoundedRectangleBorder(

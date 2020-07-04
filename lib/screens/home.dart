@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:physics_squad/components/card_home_cu.dart';
 import 'package:physics_squad/constans.dart';
@@ -16,9 +17,14 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   bool kill = false;
+  bool isLight;
   @override
   void initState() {
     super.initState();
+    var brightness = SchedulerBinding.instance.window.platformBrightness;
+    setState(() {
+      isLight = brightness == Brightness.light;
+    });
   }
 
   @override
@@ -28,12 +34,13 @@ class _HomeState extends State<Home> {
     }
     checkUpdate(context);
     return Scaffold(
-      backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
         title: Text(
           'Physics Department',
-          style: textStyleEnglish.copyWith(color: Colors.black),
+          style: isLight
+              ? textStyleEnglish.copyWith(color: Colors.black)
+              : textStyleEnglish,
         ),
         centerTitle: true,
       ),
@@ -141,9 +148,9 @@ class _HomeState extends State<Home> {
               maxLines: 1,
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: Colors.black54,
+                //color: Colors.black54,
                 fontFamily: 'Sriracha',
-                fontSize: 15.0,
+                fontSize: 20.0,
                 fontStyle: FontStyle.italic,
                 letterSpacing: 1.0,
               ),

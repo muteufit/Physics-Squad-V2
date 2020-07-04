@@ -11,7 +11,7 @@ void main() {
       providers: [
         ChangeNotifierProvider(
           create: (_) => InternetConnectionChecker(),
-        )
+        ),
       ],
       child: MyApp(),
     ),
@@ -22,12 +22,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(
-        appBarTheme: AppBarTheme(
-          color: Color(0xff3498db),
-          elevation: 0,
-        ),
-      ),
+      darkTheme: darkThemeData,
+      theme: lightThemeData,
       debugShowCheckedModeBanner: false,
       home: SplashScreen(
         seconds: 1,

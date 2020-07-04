@@ -8,20 +8,48 @@ const List<String> days = [
   'الخميس',
 ];
 
+ThemeData darkThemeData = ThemeData(
+  brightness: Brightness.dark,
+  appBarTheme: AppBarTheme(
+    elevation: 0,
+    color: Colors.blueGrey,
+  ),
+  backgroundColor: Colors.black.withOpacity(0.95),
+  cardColor: Colors.black,
+  textTheme: TextTheme().apply(
+    bodyColor: Colors.white,
+    displayColor: Colors.white,
+  ),
+);
+
+ThemeData lightThemeData = ThemeData(
+  brightness: Brightness.light,
+  appBarTheme: AppBarTheme(
+    elevation: 0,
+    color: Color(0xff3498db),
+  ),
+  backgroundColor: Colors.white.withOpacity(0.95),
+  cardColor: Colors.white,
+  textTheme: TextTheme().apply(
+    bodyColor: Colors.black,
+    displayColor: Colors.black,
+  ),
+);
+
 TextStyle textStyleEnglish = TextStyle(
   fontFamily: 'Sriracha',
   fontSize: 20.0,
   fontWeight: FontWeight.bold,
   height: 2.0,
   letterSpacing: 0.5,
-  color: Colors.white,
+  //color: Colors.white,
 );
 TextStyle textStyleArabic = TextStyle(
   fontFamily: 'Sriracha',
   fontSize: 20.0,
   fontWeight: FontWeight.bold,
   height: 2.0,
-  color: Colors.white,
+  //color: Colors.white,
 );
 
 IconThemeData iconTD = IconThemeData(color: Colors.black);

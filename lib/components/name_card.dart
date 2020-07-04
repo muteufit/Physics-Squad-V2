@@ -19,12 +19,12 @@ class NameCardCU extends StatelessWidget {
             mainTitle,
             style: TextStyle(
               fontSize: MediaQuery.of(context).size.width / 20,
-              color: Colors.black38,
+              //color: Colors.black38,
             ),
           ),
         ),
       ),
-      color: Colors.white,
+      //color: Colors.white,
       margin: EdgeInsets.all(10),
       elevation: 3,
       shape: RoundedRectangleBorder(

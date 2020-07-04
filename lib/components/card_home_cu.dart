@@ -24,7 +24,7 @@ Widget card(
           ),
           Text(
             text,
-            style: textStyleArabic,
+            style: textStyleArabic.copyWith(color: Colors.white),
           ),
         ],
       ),

@@ -1,7 +1,8 @@
+import 'package:physics_squad/components/sheet_card.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
-import 'package:physics_squad/components/card_cu.dart';
+import 'package:physics_squad/components/time_card.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/save_local.dart';
@@ -10,7 +11,7 @@ class Sheets extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white.withOpacity(0.95),
+      //backgroundColor: Colors.white.withOpacity(0.95),
       appBar: AppBar(
         title: Text(
           'Sheets',
@@ -39,7 +40,7 @@ class Sheets extends StatelessWidget {
                       ),
                       Text(
                         'No Sheets',
-                        style: textStyleEnglish.copyWith(color: Colors.black),
+                        style: textStyleEnglish,
                       ),
                     ],
                   ),
@@ -50,9 +51,14 @@ class Sheets extends StatelessWidget {
                 return ListView.builder(
                   itemCount: reversedData.length,
                   itemBuilder: (cxt, i) {
-                    return CardCU(
+                    return SheetCard(
                       note: reversedData[i]['date'],
-                      subTitle: Text(reversedData[i]['todo']),
+                      subTitle: Text(
+                        reversedData[i]['todo'],
+                        style: TextStyle(
+                          fontSize: 20,
+                        ),
+                      ),
                       trailing: Text(reversedData[i]['id'].toString()),
                       leading: CircleAvatar(
                         backgroundColor: Colors.white,
