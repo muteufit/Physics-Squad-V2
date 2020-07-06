@@ -40,12 +40,10 @@ class TimeTable extends StatelessWidget {
                     var time = data['times'][i];
                     return TimeTableCard(
                       color: colorList[colorIndex],
-                      note: time,
-                      subTitle: Text(
-                        data[time][1] + '/' + data[time][2],
-                        style: TextStyle(color: Colors.white),
-                      ),
-                      mainTitle: 'Dr: ' + data[time][0],
+                      time: time,
+                      place: data[time][1],
+                      type: data[time][2],
+                      dName: 'Dr: ' + data[time][0],
                     );
                   },
                 );

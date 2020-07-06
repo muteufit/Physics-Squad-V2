@@ -2,7 +2,6 @@ import 'package:physics_squad/components/sheet_card.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
 
-import 'package:physics_squad/components/time_card.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/save_local.dart';
@@ -52,20 +51,16 @@ class Sheets extends StatelessWidget {
                   itemCount: reversedData.length,
                   itemBuilder: (cxt, i) {
                     return SheetCard(
-                      note: reversedData[i]['date'],
-                      subTitle: Text(
+                      day: reversedData[i]['date'],
+                      todo: Text(
                         reversedData[i]['todo'],
                         style: TextStyle(
                           fontSize: 20,
+                          fontFamily: 'Sriracha',
                         ),
                       ),
-                      trailing: Text(reversedData[i]['id'].toString()),
-                      leading: CircleAvatar(
-                        backgroundColor: Colors.white,
-                        child: Image.asset('assets/sheet.png'),
-                        radius: MediaQuery.of(cxt).size.width / 16.6,
-                      ),
-                      mainTitle: 'Dr: ' + reversedData[i]['dname'],
+                      id: reversedData[i]['id'].toString(),
+                      dName: 'Dr: ' + reversedData[i]['dname'],
                     );
                   },
                 );

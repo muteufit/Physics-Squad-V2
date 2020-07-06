@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:physics_squad/services/network.dart';
 import 'package:path_provider/path_provider.dart';
 
-void setDatatoJson(dynamic content, String fileName) async {
+Future<void> setDatatoJson(dynamic content, String fileName) async {
   Directory appDocDir = await getApplicationDocumentsDirectory();
   File file = File(appDocDir.path + "/" + fileName);
   if (await checkFileExist(fileName)) {
@@ -38,6 +38,6 @@ getAndStoreData(String url, String jsonFileName) async {
     var data = await getDataFromJson(jsonFileName);
     return data;
   }
-  setDatatoJson(contentStudent, jsonFileName);
+  await setDatatoJson(contentStudent, jsonFileName);
   return contentStudent;
 }

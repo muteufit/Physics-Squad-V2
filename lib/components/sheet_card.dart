@@ -2,46 +2,51 @@ import 'package:flutter/material.dart';
 import 'package:physics_squad/constans.dart';
 
 class SheetCard extends StatelessWidget {
-  final String mainTitle;
-  final Widget subTitle;
-  final Widget leading;
-  final String note;
-  final Widget trailing;
-  final Color color;
+  final String dName;
+  final Widget todo;
+  final String day;
+  final String id;
 
   const SheetCard({
-    this.color,
-    this.mainTitle,
-    this.subTitle,
-    this.leading,
-    this.note,
-    this.trailing,
+    this.dName,
+    this.todo,
+    this.day,
+    this.id,
   });
   @override
   Widget build(BuildContext context) {
     return Card(
       child: Padding(
-        padding: EdgeInsets.all(20),
+        padding: EdgeInsets.all(10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: <Widget>[
-            Text(
-              note ?? '',
-              style: textStyleEnglish(context: context),
+            Row(
+              mainAxisSize: MainAxisSize.max,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  day ?? '',
+                  style: textStyleEnglish(context: context),
+                ),
+                Text(id),
+              ],
             ),
             ListTile(
-              leading: leading,
+              leading: CircleAvatar(
+                backgroundColor: Colors.white,
+                child: Image.asset('assets/sheet.png'),
+                radius: MediaQuery.of(context).size.width / 16.6,
+              ),
               title: Text(
-                mainTitle,
+                dName,
                 style: textStyleEnglish(context: context),
               ),
-              subtitle: subTitle,
-              trailing: trailing,
+              subtitle: todo,
             ),
           ],
         ),
       ),
-      color: color,
       margin: EdgeInsets.all(10),
       elevation: 3,
       shape: RoundedRectangleBorder(
