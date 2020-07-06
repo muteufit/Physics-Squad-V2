@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:physics_squad/constans.dart';
 
 class NameCardCU extends StatelessWidget {
   final String mainTitle;
@@ -17,10 +18,7 @@ class NameCardCU extends StatelessWidget {
           leading: leading,
           title: Text(
             mainTitle,
-            style: TextStyle(
-              fontSize: MediaQuery.of(context).size.width / 20,
-              //color: Colors.black38,
-            ),
+            style: textStyleEnglish(context: context),
           ),
         ),
       ),

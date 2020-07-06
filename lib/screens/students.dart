@@ -15,7 +15,7 @@ class Students extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'الطلاب',
-          style: textStyleArabic,
+          style: textStyleArabic(context: context),
         ),
       ),
       body: FutureBuilder(

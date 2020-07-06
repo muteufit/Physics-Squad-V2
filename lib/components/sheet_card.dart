@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:physics_squad/constans.dart';
 
 class SheetCard extends StatelessWidget {
   final String mainTitle;
@@ -26,17 +27,13 @@ class SheetCard extends StatelessWidget {
           children: <Widget>[
             Text(
               note ?? '',
-              style: TextStyle(
-                fontSize: 20,
-              ),
+              style: textStyleEnglish(context: context),
             ),
             ListTile(
               leading: leading,
               title: Text(
                 mainTitle,
-                style: TextStyle(
-                  fontSize: MediaQuery.of(context).size.width / 20,
-                ),
+                style: textStyleEnglish(context: context),
               ),
               subtitle: subTitle,
               trailing: trailing,

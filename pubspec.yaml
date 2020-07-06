@@ -32,6 +32,8 @@ flutter:
     - assets/sheet.png
     - assets/no-wifi.png
     - assets/balloon.png
+    - assets/day.png
+    - assets/night.png
   fonts:
     - family: Sriracha
       fonts:

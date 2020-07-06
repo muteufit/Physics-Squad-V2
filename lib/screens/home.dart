@@ -1,48 +1,49 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:physics_squad/components/card_home_cu.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/screens/sheets.dart';
 import 'package:physics_squad/screens/students.dart';
 import 'package:physics_squad/screens/timetable.dart';
-import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/check_update.dart';
+import 'package:physics_squad/services/dark_mode.dart';
 import 'package:provider/provider.dart';
 
-class Home extends StatefulWidget {
-  @override
-  _HomeState createState() => _HomeState();
-}
-
-class _HomeState extends State<Home> {
-  bool kill = false;
-  bool isLight;
-  @override
-  void initState() {
-    super.initState();
-    var brightness = SchedulerBinding.instance.window.platformBrightness;
-    setState(() {
-      isLight = brightness == Brightness.light;
-    });
-  }
-
+class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    if (kill) {
-      context.read<InternetConnectionChecker>().destroyStream();
-    }
     checkUpdate(context);
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         title: Text(
           'Physics Department',
-          style: isLight
-              ? textStyleEnglish.copyWith(color: Colors.black)
-              : textStyleEnglish,
+          style: context.watch<DarkMode>().isDark
+              ? textStyleEnglish(context: context)
+              : textStyleEnglish(color: Colors.black, context: context),
         ),
         centerTitle: true,
+        actions: [
+          context.watch<DarkMode>().isDark
+              ? GestureDetector(
+                  onTap: () {
+                    context.read<DarkMode>().darkValue(false);
+                  },
+                  child: CircleAvatar(
+                    backgroundColor: Colors.transparent,
+                    child: Image.asset('assets/day.png'),
+                  ),
+                )
+              : GestureDetector(
+                  onTap: () {
+                    context.read<DarkMode>().darkValue(true);
+                  },
+                  child: CircleAvatar(
+                    backgroundColor: Colors.transparent,
+                    child: Image.asset('assets/night.png'),
+                  ),
+                )
+        ],
       ),
       body: Column(
         mainAxisSize: MainAxisSize.max,
@@ -150,7 +151,7 @@ class _HomeState extends State<Home> {
               style: TextStyle(
                 //color: Colors.black54,
                 fontFamily: 'Sriracha',
-                fontSize: 20.0,
+                fontSize: MediaQuery.of(context).size.width / 25,
                 fontStyle: FontStyle.italic,
                 letterSpacing: 1.0,
               ),
@@ -159,13 +160,5 @@ class _HomeState extends State<Home> {
         ],
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    setState(() {
-      kill = true;
-    });
-    super.dispose();
   }
 }

@@ -18,7 +18,7 @@ class TimeTable extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'المواعيد',
-          style: textStyleArabic,
+          style: textStyleArabic(context: context),
         ),
       ),
       body: FutureBuilder(
@@ -60,7 +60,7 @@ class TimeTable extends StatelessWidget {
                       ),
                       Text(
                         'Empty Day',
-                        style: textStyleEnglish,
+                        style: textStyleEnglish(context: context),
                       ),
                     ],
                   ),

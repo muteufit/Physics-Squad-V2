@@ -15,7 +15,7 @@ class Sheets extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'Sheets',
-          style: textStyleArabic,
+          style: textStyleArabic(context: context),
         ),
       ),
       body: FutureBuilder(
@@ -40,7 +40,7 @@ class Sheets extends StatelessWidget {
                       ),
                       Text(
                         'No Sheets',
-                        style: textStyleEnglish,
+                        style: textStyleEnglish(context: context),
                       ),
                     ],
                   ),

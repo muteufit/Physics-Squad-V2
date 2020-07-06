@@ -36,21 +36,22 @@ ThemeData lightThemeData = ThemeData(
   ),
 );
 
-TextStyle textStyleEnglish = TextStyle(
-  fontFamily: 'Sriracha',
-  fontSize: 20.0,
-  fontWeight: FontWeight.bold,
-  height: 2.0,
-  letterSpacing: 0.5,
-  //color: Colors.white,
-);
-TextStyle textStyleArabic = TextStyle(
-  fontFamily: 'Sriracha',
-  fontSize: 20.0,
-  fontWeight: FontWeight.bold,
-  height: 2.0,
-  //color: Colors.white,
-);
+TextStyle textStyleEnglish({@required BuildContext context, Color color}) =>
+    TextStyle(
+      fontFamily: 'Sriracha',
+      fontSize: MediaQuery.of(context).size.width / 20,
+      fontWeight: FontWeight.bold,
+      height: 2.0,
+      letterSpacing: 0.8,
+      color: color,
+    );
+TextStyle textStyleArabic({BuildContext context, Color color}) => TextStyle(
+      fontFamily: 'Sriracha',
+      fontSize: 20.0,
+      fontWeight: FontWeight.bold,
+      height: 2.0,
+      color: color,
+    );
 
 IconThemeData iconTD = IconThemeData(color: Colors.black);
 
