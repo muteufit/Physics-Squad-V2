@@ -24,25 +24,28 @@ class Home extends StatelessWidget {
         ),
         centerTitle: true,
         actions: [
-          context.watch<DarkMode>().isDark
-              ? GestureDetector(
-                  onTap: () {
-                    context.read<DarkMode>().darkValue(false);
-                  },
-                  child: CircleAvatar(
-                    backgroundColor: Colors.transparent,
-                    child: Image.asset('assets/day.png'),
+          Padding(
+            padding: EdgeInsets.all(8.0),
+            child: context.watch<DarkMode>().isDark
+                ? GestureDetector(
+                    onTap: () {
+                      context.read<DarkMode>().darkValue(false);
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: Colors.transparent,
+                      child: Image.asset('assets/day.png'),
+                    ),
+                  )
+                : GestureDetector(
+                    onTap: () {
+                      context.read<DarkMode>().darkValue(true);
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: Colors.transparent,
+                      child: Image.asset('assets/night.png'),
+                    ),
                   ),
-                )
-              : GestureDetector(
-                  onTap: () {
-                    context.read<DarkMode>().darkValue(true);
-                  },
-                  child: CircleAvatar(
-                    backgroundColor: Colors.transparent,
-                    child: Image.asset('assets/night.png'),
-                  ),
-                )
+          ),
         ],
       ),
       body: Column(
