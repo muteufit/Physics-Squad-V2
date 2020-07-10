@@ -7,14 +7,13 @@ import 'package:physics_squad/services/save_local.dart';
 
 class TimeTable extends StatelessWidget {
   final String day;
-
+  final LocalJsonDataFile _localJsonDataFile = LocalJsonDataFile();
   TimeTable({this.day});
   int colorIndex = 0;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //backgroundColor: Colors.white.withOpacity(0.97),
       appBar: AppBar(
         title: Text(
           'المواعيد',
@@ -23,11 +22,11 @@ class TimeTable extends StatelessWidget {
       ),
       body: FutureBuilder(
         future: context.watch<InternetConnectionChecker>().hasConn
-            ? getAndStoreData(
+            ? _localJsonDataFile.getAndStoreData(
                 'https://api.npoint.io/4bd3ce83666a75a9764e',
                 'timetable.json',
               )
-            : getDataFromJson('timetable.json'),
+            : _localJsonDataFile.getDataFromJson('timetable.json'),
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if (snapshot.hasData && snapshot.data != 404) {

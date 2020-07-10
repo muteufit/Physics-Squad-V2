@@ -7,10 +7,10 @@ import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/save_local.dart';
 
 class Sheets extends StatelessWidget {
+  final LocalJsonDataFile _localJsonDataFile = LocalJsonDataFile();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      //backgroundColor: Colors.white.withOpacity(0.95),
       appBar: AppBar(
         title: Text(
           'Sheets',
@@ -19,11 +19,11 @@ class Sheets extends StatelessWidget {
       ),
       body: FutureBuilder(
         future: context.watch<InternetConnectionChecker>().hasConn
-            ? getAndStoreData(
+            ? _localJsonDataFile.getAndStoreData(
                 'https://api-department-app.herokuapp.com/sheets',
                 'sheet.json',
               )
-            : getDataFromJson('sheet.json'),
+            : _localJsonDataFile.getDataFromJson('sheet.json'),
         builder: (ctx, snapshot) {
           if (snapshot.connectionState == ConnectionState.done) {
             if ((snapshot.hasData && snapshot.data != 404) &&

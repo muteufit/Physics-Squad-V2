@@ -9,14 +9,16 @@ class DarkMode with ChangeNotifier {
   }
 
   _savedValue() async {
-    if (await checkFileExist('dark.json')) {
-      var jsonData = await getDataFromJson('dark.json');
+    LocalJsonDataFile _localJsonDataFile = LocalJsonDataFile();
+    if (await _localJsonDataFile.checkFileExist('dark.json')) {
+      var jsonData = await _localJsonDataFile.getDataFromJson('dark.json');
       jsonData == 'true' ? darkValue(true) : darkValue(false);
     }
   }
 
   _setValue(bool value) async {
-    await setDatatoJson('$value', 'dark.json');
+    LocalJsonDataFile _localJsonDataFile = LocalJsonDataFile();
+    await _localJsonDataFile.setDatatoJson('$value', 'dark.json');
   }
 
   bool get isDark => _isDark;
