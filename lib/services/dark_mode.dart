@@ -16,20 +16,6 @@ class DarkMode with ChangeNotifier {
     }
   }
 
-  // _savedValue() async {
-  //   LocalJsonDataFile _localJsonDataFile = LocalJsonDataFile();
-  //   if (await _localJsonDataFile.checkFileExist('dark.json')) {
-  //     var jsonData = await _localJsonDataFile.getDataFromJson('dark.json');
-  //     jsonData == 'true' ? darkValue(true) : darkValue(false);
-  //   }
-  // }
-// _saveValue() async {
-//     LocalJsonDataFile _localJsonDataFile = LocalJsonDataFile();
-//     if (await _localJsonDataFile.checkFileExist('dark.json')) {
-//       var jsonData = await _localJsonDataFile.getDataFromJson('dark.json');
-//       //jsonData == 'true' ? darkValue(true) : darkValue(false);
-//     }
-//   }
   _setValue(bool value) async {
     LocalJsonDataFile _localJsonDataFile = LocalJsonDataFile();
     await _localJsonDataFile.setDatatoJson('$value', 'dark.json');
