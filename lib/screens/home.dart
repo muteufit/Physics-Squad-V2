@@ -1,3 +1,4 @@
+import 'package:day_night_switcher/day_night_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:physics_squad/components/card_home_cu.dart';
@@ -22,29 +23,16 @@ class Home extends StatelessWidget {
               ? textStyleEnglish(context: context)
               : textStyleEnglish(color: Colors.black, context: context),
         ),
-        centerTitle: true,
         actions: [
           Padding(
-            padding: EdgeInsets.all(8.0),
-            child: context.watch<DarkMode>().isDark
-                ? GestureDetector(
-                    onTap: () {
-                      context.read<DarkMode>().darkValue(false);
-                    },
-                    child: CircleAvatar(
-                      backgroundColor: Colors.transparent,
-                      child: Image.asset('assets/day.png'),
-                    ),
-                  )
-                : GestureDetector(
-                    onTap: () {
-                      context.read<DarkMode>().darkValue(true);
-                    },
-                    child: CircleAvatar(
-                      backgroundColor: Colors.transparent,
-                      child: Image.asset('assets/night.png'),
-                    ),
-                  ),
+            padding: EdgeInsets.symmetric(horizontal: 10.0),
+            child: DayNightSwitcher(
+              isDarkModeEnabled: context.watch<DarkMode>().isLight,
+              onStateChanged: (value) {
+                bool difVal = !(value);
+                context.read<DarkMode>().darkValue(difVal);
+              },
+            ),
           ),
         ],
       ),
