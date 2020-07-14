@@ -2,6 +2,7 @@ import 'package:day_night_switcher/day_night_switcher.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:physics_squad/components/card_home_cu.dart';
+import 'package:physics_squad/components/update_dialogue.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/screens/sheets.dart';
 import 'package:physics_squad/screens/students.dart';
@@ -11,6 +12,13 @@ import 'package:physics_squad/services/dark_mode.dart';
 import 'package:provider/provider.dart';
 
 class Home extends StatelessWidget {
+  checkUpdate(BuildContext context) async {
+    var link = await needUpdate();
+    if (link != false) {
+      showUpdateDialog(context, link);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     checkUpdate(context);

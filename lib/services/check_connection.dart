@@ -8,9 +8,9 @@ class InternetConnectionChecker with ChangeNotifier {
   bool _hasConn = false;
 
   InternetConnectionChecker() {
-    checkConn();
+    _checkConn();
   }
-  Future checkConn() async {
+  Future _checkConn() async {
     _listener = DataConnectionChecker().onStatusChange.listen((status) {
       switch (status) {
         case DataConnectionStatus.connected:
