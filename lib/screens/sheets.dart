@@ -1,16 +1,34 @@
-import 'package:physics_squad/components/sheet_card.dart';
-import 'package:provider/provider.dart';
 import 'package:flutter/material.dart';
-
+import 'package:physics_squad/components/sheet_card.dart';
 import 'package:physics_squad/constans.dart';
 import 'package:physics_squad/services/check_connection.dart';
 import 'package:physics_squad/services/save_local.dart';
+import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class Sheets extends StatelessWidget {
   final LocalJsonDataFile _localJsonDataFile = LocalJsonDataFile();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: RaisedButton(
+        elevation: 2.0,
+        color: colorList[0],
+        onPressed: () async {
+          if (await canLaunch(
+              'https://drive.google.com/drive/folders/1_i03i2szBL9IgzK8ozwJyuHguEwcG90L?usp=sharing')) {
+            await launch(
+                'https://drive.google.com/drive/folders/1_i03i2szBL9IgzK8ozwJyuHguEwcG90L?usp=sharing');
+            Navigator.of(context).pop();
+          } else {
+            throw 'Could not launch Drive';
+          }
+        },
+        child: Text(
+          'ملخصات',
+          style: textStyleArabic(context: context),
+        ),
+      ),
       appBar: AppBar(
         title: Text(
           'Sheets',
